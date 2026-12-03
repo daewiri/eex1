@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visit Gimhae — Foreigner's Travel Companion</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Visit Gimhae Home">
+        <span class="brand-emblem" aria-hidden="true">🏺</span>
+        <span class="brand-text">
+          <strong data-i18n="brandTitle">Visit Gimhae</strong>
+          <small data-i18n="brandSub">김해 · Gaya Heritage &amp; Travel Guide</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#explore" data-i18n="navExplore">Explore</a>
+        <a href="#transit" data-i18n="navTransit">Transit &amp; Airport</a>
+        <a href="#itinerary" data-i18n="navItinerary">My Trip <span id="navTripCount" class="badge-pill">0</span></a>
+        <a href="#phrases" data-i18n="navPhrases">Phrases &amp; SOS</a>
+      </nav>
+
+      <div class="header-actions">
+        <label for="langSelect" class="sr-only">Language</label>
+        <select id="langSelect" class="lang-select" aria-label="Select Language">
+          <option value="en">🇺🇸 English</option>
+          <option value="ko">🇰🇷 한국어</option>
+          <option value="ja">🇯🇵 日本語</option>
+          <option value="zh">🇨🇳 中文</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-kicker" data-i18n="heroKicker">Gyeongsangnam-do · 15 min from Gimhae Int'l Airport</span>
+          <h1 data-i18n="heroTitle">Discover Gimhae, the 2,000-Year-Old Kingdom of Gaya</h1>
+          <p class="hero-desc" data-i18n="heroDesc">
+            Explore royal tombs, trendy Bongridan-gil cafes, scenic rail bikes, and authentic local food—complete with Korean Taxi Cards, Light Rail routes, and offline-ready travel phrases.
+          </p>
+
+          <form id="heroSearchForm" class="hero-search-form" role="search">
+            <label for="heroSearchInput" class="sr-only">Search Gimhae</label>
+            <input type="search" id="heroSearchInput" placeholder="Search places, food, stations..." data-i18n-placeholder="searchPlaceholder" autocomplete="off" />
+            <button type="submit" class="btn btn-gold" data-i18n="heroSearchBtn">Search</button>
+          </form>
+          <div id="heroSearchResults" class="hero-search-results" hidden></div>
+          <div class="hero-quick-tags" aria-label="Popular searches">
+            <button type="button" class="hero-tag-btn" data-quick-search="Suro">👑 Suro</button>
+            <button type="button" class="hero-tag-btn" data-quick-search="Bongridan">☕ Bongridan-gil</button>
+            <button type="button" class="hero-tag-btn" data-quick-search="Museum">🏺 Museum</button>
+            <button type="button" class="hero-tag-btn" data-quick-search="Rail">🚲 Rail Park</button>
+            <button type="button" class="hero-tag-btn" data-quick-search="Gukbap">🍲 Gukbap</button>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#explore" class="btn btn-gold-outline" data-i18n="heroBtnExplore">Explore Places</a>
+            <a href="#transit" class="btn btn-hero-glass" data-i18n="heroBtnTransit">Airport &amp; Rail Guide</a>
+            <button type="button" id="openQuickCurrencyBtn" class="btn btn-hero-glass" data-i18n="heroBtnCurrency">₩ Currency Helper</button>
+          </div>
+        </div>
+
+        <aside class="hero-info-card" aria-label="Quick Gimhae Facts">
+          <h2 data-i18n="quickFactsTitle">Essential Quick Info</h2>
+          <ul class="quick-facts-list">
+            <li>
+              <span class="fact-icon" aria-hidden="true">🚈</span>
+              <div>
+                <strong data-i18n="factRailTitle">BGLRT Purple Line</strong>
+                <p data-i18n="factRailDesc">Direct from Gimhae Airport to Bonghwang &amp; Royal Tomb (~15–20 min, ₩1,600~).</p>
+              </div>
+            </li>
+            <li>
+              <span class="fact-icon" aria-hidden="true">🗺️</span>
+              <div>
+                <strong data-i18n="factMapTitle">Navigation Tip</strong>
+                <p data-i18n="factMapDesc">Use Naver Map or KakaoMap in Korea. Tap "Taxi Card" on any place to show drivers!</p>
+              </div>
+            </li>
+            <li>
+              <span class="fact-icon" aria-hidden="true">📞</span>
+              <div>
+                <strong data-i18n="factSosTitle">24/7 Tourist Hotline: 1330</strong>
+                <p data-i18n="factSosDesc">Free English, Japanese &amp; Chinese travel assistance &amp; translation anytime.</p>
+              </div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Explore Attractions & Food -->
+    <section id="explore" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="exploreTitle">Explore Gimhae</h2>
+            <p class="section-sub" data-i18n="exploreSub">Filter by interest, check transit access, add to your itinerary, or open a Korean Taxi Card.</p>
+          </div>
+          <div class="search-box">
+            <label for="searchInput" class="sr-only">Search places</label>
+            <input type="search" id="searchInput" placeholder="Search places, food, stations..." data-i18n-placeholder="searchPlaceholder" />
+          </div>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Place Categories">
+          <button class="filter-chip active" data-category="all" role="tab" aria-selected="true" data-i18n="catAll">All</button>
+          <button class="filter-chip" data-category="heritage" role="tab" aria-selected="false" data-i18n="catHeritage">🏛️ Gaya Heritage</button>
+          <button class="filter-chip" data-category="culture" role="tab" aria-selected="false" data-i18n="catCulture">🎨 Museums &amp; Art</button>
+          <button class="filter-chip" data-category="nature" role="tab" aria-selected="false" data-i18n="catNature">🌿 Nature &amp; Parks</button>
+          <button class="filter-chip" data-category="leisure" role="tab" aria-selected="false" data-i18n="catLeisure">🎡 Fun &amp; Shopping</button>
+          <button class="filter-chip" data-category="food" role="tab" aria-selected="false" data-i18n="catFood">🍲 Local Food &amp; Cafes</button>
+        </div>
+
+        <div id="placesGrid" class="places-grid" aria-live="polite">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Transit & Airport Guide -->
+    <section id="transit" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="transitTitle">Airport &amp; Light Rail (BGLRT) Guide</h2>
+            <p class="section-sub" data-i18n="transitSub">Click any station on the Busan–Gimhae Light Rail (Purple Line) to see nearby attractions and travel times.</p>
+          </div>
+        </div>
+
+        <div class="rail-explorer card">
+          <div class="rail-track" id="railStations" role="list" aria-label="BGLRT Key Stations">
+            <!-- Rendered by app.js -->
+          </div>
+          <div class="rail-detail" id="railDetail" aria-live="polite">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+
+        <div class="tips-grid">
+          <article class="card tip-card">
+            <h3 data-i18n="tipTmoneyTitle">💳 T-money &amp; Transit Cards</h3>
+            <p data-i18n="tipTmoneyDesc">Buy and top up a T-money card (cash only for top-up) at CU or GS25 convenience stores inside Gimhae Airport. Tap in and tap out on both Light Rail and buses for transfer discounts.</p>
+          </article>
+          <article class="card tip-card">
+            <h3 data-i18n="tipTaxiTitle">🚕 Taxis &amp; Ride Apps</h3>
+            <p data-i18n="tipTaxiDesc">Kakao T and Uber work in Gimhae. If hailing a street taxi, tap "Taxi Card" on any place in this app to show the Korean name and address clearly to the driver.</p>
+          </article>
+          <article class="card tip-card">
+            <h3 data-i18n="tipLuggageTitle">🧳 Airport &amp; Station Lockers</h3>
+            <p data-i18n="tipLuggageDesc">Coin/card luggage lockers are available at Gimhae International Airport (International &amp; Domestic terminals) and major BGLRT stations like Bonghwang and Sasang.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- My Trip / Itinerary Builder -->
+    <section id="itinerary" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="itineraryTitle">My Gimhae Trip Planner</h2>
+            <p class="section-sub" data-i18n="itinerarySub">Build your custom route or load a curated course. Saved automatically in your browser.</p>
+          </div>
+          <div class="itinerary-actions">
+            <button type="button" id="printItineraryBtn" class="btn btn-secondary btn-sm" data-i18n="btnPrint">🖨️ Print / Save PDF</button>
+            <button type="button" id="clearItineraryBtn" class="btn btn-ghost btn-sm" data-i18n="btnClear">Clear All</button>
+          </div>
+        </div>
+
+        <div class="presets-bar">
+          <span class="presets-label" data-i18n="presetsLabel">Quick Courses:</span>
+          <button type="button" class="preset-btn" data-preset="layover" data-i18n="presetLayover">✈️ 3–4h Airport Layover</button>
+          <button type="button" class="preset-btn" data-preset="gaya" data-i18n="presetGaya">🏛️ 1-Day Gaya History &amp; Cafe</button>
+          <button type="button" class="preset-btn" data-preset="family" data-i18n="presetFamily">🎡 Family Fun &amp; Rail Bike</button>
+        </div>
+
+        <div class="itinerary-layout">
+          <div class="card itinerary-list-card">
+            <div class="itinerary-summary-bar">
+              <span id="itineraryStats">0 places · ~0 hrs</span>
+            </div>
+            <ul id="itineraryList" class="itinerary-list">
+              <!-- Rendered by app.js -->
+            </ul>
+            <div id="itineraryEmpty" class="empty-state">
+              <p data-i18n="itineraryEmpty">Your itinerary is empty. Click "+ Add to Trip" on any place above or choose a Quick Course!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phrases & Emergency -->
+    <section id="phrases" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="phrasesTitle">Essential Korean Phrases &amp; SOS</h2>
+            <p class="section-sub" data-i18n="phrasesSub">Tap 🔊 to hear Korean pronunciation, or ⛶ to show the text large to locals.</p>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="phraseFilterBar">
+          <button class="filter-chip active" data-phrase-cat="all" data-i18n="phraseAll">All</button>
+          <button class="filter-chip" data-phrase-cat="transport" data-i18n="phraseTransport">🚕 Transport</button>
+          <button class="filter-chip" data-phrase-cat="dining" data-i18n="phraseDining">🍜 Dining</button>
+          <button class="filter-chip" data-phrase-cat="shopping" data-i18n="phraseShopping">🛍️ Shopping</button>
+          <button class="filter-chip" data-phrase-cat="emergency" data-i18n="phraseEmergency">🆘 Emergency</button>
+        </div>
+
+        <div id="phrasesGrid" class="phrases-grid">
+          <!-- Rendered by app.js -->
+        </div>
+
+        <div class="sos-banner card">
+          <div class="sos-item">
+            <span class="sos-num">1330</span>
+            <div>
+              <strong data-i18n="sos1330Title">Korea Travel Hotline</strong>
+              <p data-i18n="sos1330Desc">24/7 Multilingual (EN/JA/ZH) tourist info &amp; interpretation</p>
+            </div>
+          </div>
+          <div class="sos-item">
+            <span class="sos-num">112</span>
+            <div>
+              <strong data-i18n="sos112Title">Police</strong>
+              <p data-i18n="sos112Desc">Crime, lost passport, urgent police help</p>
+            </div>
+          </div>
+          <div class="sos-item">
+            <span class="sos-num">119</span>
+            <div>
+              <strong data-i18n="sos119Title">Ambulance &amp; Fire</strong>
+              <p data-i18n="sos119Desc">Medical emergency &amp; fire rescue</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p data-i18n="footerNote">Visit Gimhae Travel Companion · Works offline · Hours and fares are approximate—verify locally on holidays.</p>
+      <a href="#top" class="back-to-top" data-i18n="backToTop">↑ Back to top</a>
+    </div>
+  </footer>
+
+  <!-- Taxi / Show-to-Local Modal -->
+  <div id="taxiModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="taxiModalTitle" hidden>
+    <div class="modal-backdrop" data-close-modal="taxiModal"></div>
+    <div class="modal-dialog taxi-dialog">
+      <button type="button" class="modal-close" data-close-modal="taxiModal" aria-label="Close">✕</button>
+      <span class="taxi-badge" data-i18n="taxiBadge">SHOW TO TAXI DRIVER / LOCAL</span>
+      <h2 id="taxiModalTitle" class="taxi-ko-name"></h2>
+      <p id="taxiModalSub" class="taxi-en-name"></p>
+      <div class="taxi-address-box">
+        <small data-i18n="taxiAddrLabel">Korean Address (주소)</small>
+        <p id="taxiModalAddr" class="taxi-ko-addr"></p>
+      </div>
+      <p id="taxiModalNote" class="taxi-note"></p>
+      <div class="taxi-actions">
+        <button type="button" id="taxiSpeakBtn" class="btn btn-secondary">🔊 <span data-i18n="btnSpeak">Speak Korean</span></button>
+        <button type="button" id="taxiCopyBtn" class="btn btn-secondary">📋 <span data-i18n="btnCopyAddr">Copy Address</span></button>
+        <a id="taxiNaverLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Naver Map ↗</a>
+        <a id="taxiGoogleLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Google Maps ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Currency Converter Modal -->
+  <div id="currencyModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="currencyModalTitle" hidden>
+    <div class="modal-backdrop" data-close-modal="currencyModal"></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close-modal="currencyModal" aria-label="Close">✕</button>
+      <h2 id="currencyModalTitle" data-i18n="currencyTitle">KRW Quick Converter</h2>
+      <p class="section-sub" data-i18n="currencySub">Approximate offline rates (editable for your bank's rate).</p>
+      <div class="currency-form">
+        <div class="form-row">
+          <label for="krwInput">KRW (₩)</label>
+          <input type="number" id="krwInput" value="10000" min="0" step="1000" />
+        </div>
+        <div class="form-row">
+          <label for="targetCurrency">Convert to</label>
+          <select id="targetCurrency">
+            <option value="USD">USD ($)</option>
+            <option value="JPY">JPY (¥)</option>
+            <option value="CNY">CNY (¥)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="TWD">TWD (NT$)</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="rateInput">Rate (1 Foreign = ? KRW)</label>
+          <input type="number" id="rateInput" value="1400" min="1" step="1" />
+        </div>
+        <div class="currency-result" id="currencyResult">≈ $7.14 USD</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
